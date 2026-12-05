@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Product } from '../data/products';
+import Image from 'next/image';
 
 export default function ProductCard({ product }: { product: Product }) {
     return (
@@ -8,4 +9,11 @@ export default function ProductCard({ product }: { product: Product }) {
             <p>${product.price}</p>
         </Link>
     );
+    <Image
+            src={`/prodcuts/${product.image}`}
+            alt={product.name}
+            width={500}
+            height={500}
+        />
 }
+

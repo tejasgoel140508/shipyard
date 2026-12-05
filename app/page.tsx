@@ -1,7 +1,12 @@
 import Image from "next/image";
 import { products } from "./data/product";
 import ProductCard from "./components/ProductCard";
+import { title } from "process";
 
+export const metadata = {
+  title: 'Shipyard Home',
+  description: 'Welcome to our product store.',
+};
 
 export default function Home() {
   return (
@@ -73,5 +78,4 @@ export default function Home() {
         </div>
       </main>
     </div>
-  );
-}
+    
