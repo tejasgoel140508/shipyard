@@ -1,7 +1,20 @@
 import Image from "next/image";
+import { products } from "./data/product";
+import ProductCard from "./components/ProductCard";
+import { title } from "process";
+
+export const metadata = {
+  title: 'Shipyard Home',
+  description: 'Welcome to our product store.',
+};
 
 export default function Home() {
   return (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px,1fr))', gap: '1rem'}}>
+      {products.map((p) => <ProductCard key={p.id} product={p} />)}
+    </div>
+  );
+}
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
       <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
         <Image
@@ -65,5 +78,4 @@ export default function Home() {
         </div>
       </main>
     </div>
-  );
-}
+    
